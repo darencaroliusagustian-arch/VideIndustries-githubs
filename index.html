@@ -1,0 +1,247 @@
+<!DOCTYPE html>
+<html lang="id">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <meta name="robots" content="index, follow">
+  <title></title>
+
+  <link rel="preconnect" href="https://fonts.googleapis.com">
+  <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+  <link href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400;500;600;700&amp;family=Cormorant+Garamond:ital,wght@0,300;0,400;0,500;0,600;1,300;1,400;1,500&amp;display=swap" rel="stylesheet">
+
+  <link rel="stylesheet" href="./styles.css">
+
+  <!-- Data brand dimuat lebih dulu agar judul dan meta SEO langsung terisi. -->
+  <script src="./config.js"></script>
+  <script>
+    (function () {
+      var c = window.VIDE_CONFIG;
+      if (!c) return;
+
+      document.documentElement.lang = c.site.lang || "id";
+      document.title = c.seo.title;
+
+      function upsert(attr, key, content) {
+        if (!content) return;
+        var node = document.head.querySelector('meta[' + attr + '="' + key + '"]');
+        if (!node) {
+          node = document.createElement("meta");
+          node.setAttribute(attr, key);
+          document.head.appendChild(node);
+        }
+        node.setAttribute("content", content);
+      }
+
+      function absoluteUrl(value) {
+        if (!value || /^https?:\/\//i.test(value)) return value;
+        var base = c.site.url;
+        if (!base && /^https?:$/.test(location.protocol)) {
+          base = location.href;
+        }
+        if (!base) return value;
+        try {
+          return new URL(value, base).href;
+        } catch (error) {
+          return value;
+        }
+      }
+
+      var ogImage = absoluteUrl(c.seo.ogImage);
+
+      upsert("name", "description", c.seo.description);
+      upsert("name", "keywords", (c.seo.keywords || []).join(", "));
+      upsert("name", "theme-color", c.site.themeColor);
+      upsert("property", "og:type", "website");
+      upsert("property", "og:site_name", c.brand.name);
+      upsert("property", "og:title", c.seo.title);
+      upsert("property", "og:description", c.seo.description);
+      upsert("property", "og:image", ogImage);
+      upsert("property", "og:image:alt", c.seo.ogImageAlt);
+      upsert("property", "og:locale", (c.site.locale || "id-ID").replace(/-/g, "_"));
+      upsert("name", "twitter:card", "summary_large_image");
+      upsert("name", "twitter:title", c.seo.title);
+      upsert("name", "twitter:description", c.seo.description);
+      upsert("name", "twitter:image", ogImage);
+
+      if (c.site.url) {
+        var link = document.createElement("link");
+        link.rel = "canonical";
+        link.href = c.site.url;
+        document.head.appendChild(link);
+        upsert("property", "og:url", c.site.url);
+      }
+    })();
+  </script>
+</head>
+<body>
+  <svg class="svg-sprite" aria-hidden="true" focusable="false" xmlns="http://www.w3.org/2000/svg">
+    <defs>
+      <symbol id="icon-arrow" viewBox="0 0 24 24">
+        <path d="M4 12h15M13 6l6 6-6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-arrow-up" viewBox="0 0 24 24">
+        <path d="M12 19V5M6 11l6-6 6 6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-cart" viewBox="0 0 24 24">
+        <path d="M6.5 8.5h11l1 11h-13l1-11Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <path d="M9 9V6.8a3 3 0 0 1 6 0V9" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-close" viewBox="0 0 24 24">
+        <path d="M6 6l12 12M18 6L6 18" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-search" viewBox="0 0 24 24">
+        <circle cx="10.8" cy="10.8" r="6.8" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="m16 16 4 4" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-whatsapp" viewBox="0 0 24 24">
+        <path fill="currentColor" d="M17.47 14.38c-.3-.15-1.76-.87-2.03-.97-.27-.1-.47-.15-.67.15-.2.3-.77.97-.94 1.16-.17.2-.35.22-.64.08-.3-.15-1.26-.47-2.4-1.48-.88-.78-1.48-1.76-1.65-2.06-.17-.3-.02-.46.13-.6.13-.14.3-.35.45-.52.15-.18.2-.3.3-.5.1-.2.05-.37-.03-.52-.07-.15-.67-1.61-.91-2.2-.24-.58-.49-.5-.67-.51h-.57c-.2 0-.52.07-.79.37-.27.3-1.04 1.02-1.04 2.48 0 1.46 1.07 2.88 1.21 3.07.15.2 2.1 3.2 5.08 4.49.7.3 1.26.49 1.69.62.71.23 1.36.2 1.87.12.57-.08 1.76-.72 2-1.41.25-.7.25-1.29.18-1.42-.08-.12-.28-.2-.57-.35M12.05 21.8h-.01a9.87 9.87 0 0 1-5.03-1.38l-.36-.21-3.74.98 1-3.65-.24-.37a9.86 9.86 0 0 1-1.51-5.26c0-5.45 4.44-9.89 9.89-9.89 2.64 0 5.12 1.03 6.99 2.9a9.83 9.83 0 0 1 2.89 6.99c0 5.45-4.44 9.89-9.88 9.89m8.41-18.3A11.82 11.82 0 0 0 12.05 0C5.5 0 .16 5.34.16 11.9c0 2.1.55 4.14 1.59 5.94L.06 24l6.3-1.65a11.88 11.88 0 0 0 5.69 1.45h.01c6.55 0 11.89-5.34 11.89-11.9 0-3.17-1.24-6.15-3.49-8.4"/>
+      </symbol>
+      <symbol id="icon-instagram" viewBox="0 0 24 24">
+        <rect x="3.5" y="3.5" width="17" height="17" rx="5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="12" cy="12" r="4" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <circle cx="17.2" cy="6.8" r="1" fill="currentColor"/>
+      </symbol>
+      <symbol id="icon-mail" viewBox="0 0 24 24">
+        <rect x="3.5" y="5.5" width="17" height="13" rx="1.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="m4.5 7 7.5 6 7.5-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-pin" viewBox="0 0 24 24">
+        <path d="M19 10c0 5-7 11-7 11S5 15 5 10a7 7 0 1 1 14 0Z" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linejoin="round"/>
+        <circle cx="12" cy="10" r="2.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+      </symbol>
+      <symbol id="icon-clock" viewBox="0 0 24 24">
+        <circle cx="12" cy="12" r="8.5" fill="none" stroke="currentColor" stroke-width="1.5"/>
+        <path d="M12 7.5V12l3 2" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-plus" viewBox="0 0 24 24">
+        <path d="M12 5v14M5 12h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-minus" viewBox="0 0 24 24">
+        <path d="M5 12h14" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round"/>
+      </symbol>
+      <symbol id="icon-chevron" viewBox="0 0 24 24">
+        <path d="m6 9 6 6 6-6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-trash" viewBox="0 0 24 24">
+        <path d="M4.5 7h15M9.5 7V4.5h5V7M6.5 7l.8 12.5h9.4L17.5 7M10 10.5v6M14 10.5v6" fill="none" stroke="currentColor" stroke-width="1.5" stroke-linecap="round" stroke-linejoin="round"/>
+      </symbol>
+      <symbol id="icon-ornament" viewBox="0 0 24 24">
+        <path d="M12 2.5 14 10l7.5 2-7.5 2-2 7.5-2-7.5L2.5 12 10 10l2-7.5Z" fill="none" stroke="currentColor" stroke-width="1"/>
+      </symbol>
+    </defs>
+  </svg>
+
+  <a class="skip-link" id="skip-link" href="#main"></a>
+  <div class="scroll-progress" id="scroll-progress" aria-hidden="true"><span id="scroll-progress-bar"></span></div>
+
+  <div class="site-shell" id="site-shell">
+    <div class="announcement" id="announcement"></div>
+
+    <header class="site-header" id="site-header">
+      <div class="container header__inner">
+        <a class="brand" id="brand-link" href="#beranda">
+          <span class="brand__mark" id="brand-mark" aria-hidden="true"></span>
+          <span class="brand__text" id="brand-text"></span>
+        </a>
+
+        <nav class="desktop-nav" id="desktop-nav" aria-label=""></nav>
+
+        <div class="header__actions">
+          <button class="icon-button cart-trigger" id="cart-trigger" type="button">
+            <span class="icon-button__icon">
+              <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-cart"></use></svg>
+            </span>
+            <span class="cart-trigger__count" id="cart-count" aria-hidden="true">0</span>
+          </button>
+
+          <button class="menu-toggle" id="menu-toggle" type="button" aria-expanded="false" aria-controls="mobile-menu">
+            <span class="menu-toggle__box" aria-hidden="true">
+              <span></span><span></span>
+            </span>
+          </button>
+        </div>
+      </div>
+    </header>
+
+    <div class="mobile-menu" id="mobile-menu" hidden>
+      <div class="mobile-menu__inner">
+        <nav class="mobile-nav" id="mobile-nav" aria-label=""></nav>
+        <div class="mobile-menu__meta" id="mobile-menu-meta"></div>
+      </div>
+    </div>
+
+    <main id="main" tabindex="-1">
+      <section class="hero" id="beranda" aria-labelledby="hero-title">
+        <div class="hero__glow" aria-hidden="true"></div>
+        <div class="container" id="hero-content"></div>
+      </section>
+
+      <section class="section about" id="tentang" aria-labelledby="about-title">
+        <div class="container" id="about-content"></div>
+      </section>
+
+      <section class="section catalog" id="katalog" aria-labelledby="catalog-title">
+        <div class="container" id="catalog-content"></div>
+      </section>
+
+      <section class="section order" id="cara-pesan" aria-labelledby="order-title">
+        <div class="container" id="order-content"></div>
+      </section>
+
+      <section class="section faq" id="faq" aria-labelledby="faq-title">
+        <div class="container" id="faq-content"></div>
+      </section>
+
+      <section class="section contact" id="kontak" aria-labelledby="contact-title">
+        <div class="container" id="contact-content"></div>
+      </section>
+    </main>
+
+    <footer class="site-footer" id="site-footer">
+      <div class="container" id="footer-content"></div>
+    </footer>
+
+    <div class="floating-actions" id="floating-actions">
+      <button class="floating-button floating-button--top" id="back-to-top" type="button" hidden>
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-arrow-up"></use></svg>
+      </button>
+      <a class="floating-button floating-button--wa" id="floating-wa" href="#" target="_blank" rel="noopener noreferrer">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-whatsapp"></use></svg>
+      </a>
+    </div>
+  </div>
+
+  <div class="cart-layer" id="cart-layer" hidden>
+    <div class="scrim" id="cart-scrim"></div>
+    <aside class="drawer" id="cart-drawer" role="dialog" aria-modal="true" aria-labelledby="cart-title" tabindex="-1">
+      <header class="drawer__head">
+        <div>
+          <p class="drawer__eyebrow" id="cart-eyebrow"></p>
+          <h2 class="drawer__title" id="cart-title"></h2>
+        </div>
+        <button class="icon-button drawer__close" id="cart-close" type="button">
+          <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
+        </button>
+      </header>
+      <div class="drawer__body" id="cart-body"></div>
+      <footer class="drawer__foot" id="cart-foot"></footer>
+    </aside>
+  </div>
+
+  <div class="modal-layer" id="product-layer" hidden>
+    <div class="scrim" id="product-scrim"></div>
+    <div class="modal" id="product-modal" role="dialog" aria-modal="true" aria-labelledby="product-modal-title" tabindex="-1">
+      <button class="icon-button modal__close" id="product-close" type="button">
+        <svg viewBox="0 0 24 24" aria-hidden="true" focusable="false"><use href="#icon-close"></use></svg>
+      </button>
+      <div class="modal__content" id="product-modal-content"></div>
+    </div>
+  </div>
+
+  <div class="toast" id="toast" role="status" aria-live="polite" aria-atomic="true" hidden></div>
+
+  <script src="./products.js"></script>
+  <script src="./script.js"></script>
+</body>
+</html>
